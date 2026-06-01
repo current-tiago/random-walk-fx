@@ -1,9 +1,10 @@
 """
 FX Strategy Backtester — USD/JPY (2010–2025)
-Compares three strategies:
+Compares four strategies:
   1. Random Walk  — efficient-market baseline (no-signal, random entry)
   2. International Fisher Effect (IFE) — trade interest rate differentials
   3. Purchasing Power Parity (PPP)     — trade inflation differentials
+  4. Carry Trade                       — borrow low-rate JPY, hold high-rate USD
 
 Data sources:
   - Exchange rates: yfinance (daily USDJPY=X)
