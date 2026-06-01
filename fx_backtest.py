@@ -120,7 +120,7 @@ def signal_ife(macro: pd.DataFrame) -> pd.Series:
       → rate_diff < 0 → long USD/JPY  (signal = +1)
 
     Note: US rates exceeded JP rates for the ENTIRE 2010-2025 window, so
-    this strategy is constant short USD/JPY — an important empirical finding
+    this strategy is constant short USD/JPY, an important empirical finding
     (Fisher's uncovered parity held only weakly; carry dominated instead).
     """
     signals = np.where(macro["rate_diff"] > 0, -1, 1)
@@ -131,7 +131,7 @@ def signal_carry(macro: pd.DataFrame) -> pd.Series:
     """
     Carry Trade (empirical counter to IFE):
     Borrow low-rate JPY, invest in USD. If US rates > JP rates, long USD/JPY.
-    This is the *opposite* of Fisher's prediction — and historically it has
+    This is the *opposite* of Fisher's prediction, and historically it has
     outperformed, demonstrating the 'forward premium puzzle'.
       → rate_diff > 0 → long USD/JPY  (signal = +1)
       → rate_diff < 0 → short USD/JPY (signal = -1)
